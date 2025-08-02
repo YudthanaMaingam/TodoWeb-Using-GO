@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go ToDo-List WebApp</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>My To-Do List</h1>
+
+    <form class="formadd" action="/add-todo" method="POST">
+        <input type="text" placeholder="เพิ่มรายการ" name="title" required>
+        <button class="add" type="submit"> <span>
+                <svg height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0h24v24H0z" fill="none"></path>
+                    <path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z" fill="currentColor"></path>
+                </svg>
+                เพิ่ม
+            </span></button>
+    </form>
+
+    <div class="card-container">
+        {{range .}}
+        <div class="todo-card {{if .Done}}done{{end}}">
+
+            <p class="todo-title">{{.Title}}</p>
+
+            <div class="todo-actions">
+                <form action="/toggle-todo/{{.ID}}" method="POST">
+                    <button type="submit" class="button-toggle">Toggle</button>
+                </form>
+
+                <form action="/delete-todo/{{.ID}}" method="POST">
+                    <button type="submit" class="button-delete">Delete</button>
+                </form>
+            </div>
+
+        </div>
+        {{end}}
+    </div>
+</body>
+
+</html>
